@@ -1,33 +1,41 @@
-.porfolioMain a::before {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 3px;
-  border-radius: 99rem;
-  background-color: #59ffb9;
-  position: absolute;
-  bottom: -12px;
-  left: 0;
-  transform-origin: center;
-  transform: scaleX(0);
-  transition: transform 0.15s ease-in-out;
+html:has(#portfolioModal[open]) { overflow: hidden; }
+#portfolioLink { background: transparent; border: none; cursor: pointer; }
+#portfolioModal {
+  margin: auto;
+  padding: 0;
+  width: min(92vw, 820px);
+  max-height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #0a1512;
+  color: #eef8f3;
+  border: 1px solid #347858;
+  border-radius: 18px;
+  text-align: left;
 }
-.porfolioMain a:focus::before,
-.porfolioMain a:hover::before {
-  transform: scaleX(1);
+#portfolioModal::backdrop { background: rgb(0 0 0 / 78%); }
+.profile-bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 20px;
+  background: #10251d;
+  border-bottom: 1px solid #274337;
 }
-.porfolioMain a.active {
-  color: #59ffb9;
-}
-.porfolioMain a.active:focus {
-  color: #93ffd0;
-}
-.porfolioMain a.active:focus::before {
-  background-color: #93ffd0;
-}
-.porfolioMain a.active::before {
-  transform: scaleX(1);
-}
+#portfolio_closeBtn { width: 44px; height: 44px; font-size: 28px; cursor: pointer; }
+.profile-body { padding: clamp(18px, 4vw, 42px); line-height: 1.6; }
+.profile-body h2 { font-size: clamp(30px, 6vw, 52px); line-height: 1.15; margin-bottom: 8px; }
+.profile-body h3 { font-size: 24px; margin: 28px 0 12px; }
+.profile-body :is(h2,h3,h4) { font-weight: 750; }
+.profile-body :is(a,strong) { color: #59ffb9; }
+.profile-body p, .profile-work small { color: #c7d7cf; margin: 8px 0 20px; font-size: 16px; }
+.profile-work { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); gap: 12px; }
+.profile-work a { padding: 16px; background: #142921; border-radius: 12px; font-weight: bold; }
+.profile-work a:hover { outline: 1px solid #59ffb9; }
+.profile-work img { width: 100%; height: 88px; object-fit: contain; margin-bottom: 14px; }
+.profile-work small { display: block; font-weight: normal; margin-bottom: 0; }
 /* Custom styles for animations and effects not covered by Tailwind */
 .container {
   display: block;

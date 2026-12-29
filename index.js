@@ -38,25 +38,19 @@ document.getElementById("resumeButton").addEventListener("click", () => {
   openModal("resumeModal", "resume_modal_content");
 });
 
-// Portfolio listeners
-document.getElementById("portfolio_closeBtn").addEventListener("click", () => {
-  closeModal("portfolioModal", "portfolio_modal_content");
-});
+const portfolio = document.getElementById("portfolioModal");
 document.getElementById("portfolioLink").addEventListener("click", () => {
-  openModal("portfolioModal", "portfolio_modal_content");
+  portfolio.showModal();
+  portfolio.scrollTop = 0;
 });
-
-// Combined window click listener for both modals
-window.addEventListener("click", (e) => {
-  const resumeModal = document.getElementById("resumeModal");
-  const portfolioModal = document.getElementById("portfolioModal");
-  
-  if (e.target === resumeModal) {
-    closeModal("resumeModal", "resume_modal_content");
-  }
-  if (e.target === portfolioModal) {
-    closeModal("portfolioModal", "portfolio_modal_content");
-  }
+document.getElementById("portfolio_closeBtn").addEventListener("click", () => {
+  portfolio.close();
+});
+portfolio.addEventListener("click", (event) => {
+  if (event.target === portfolio) portfolio.close();
+});
+window.addEventListener("click", (event) => {
+  if (event.target.id === "resumeModal") closeModal("resumeModal", "resume_modal_content");
 });
 
 document.getElementById("send_mail_btn").addEventListener("click", (event) => {
