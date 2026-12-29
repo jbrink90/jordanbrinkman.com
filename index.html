@@ -76,25 +76,39 @@
 
       <dialog id="portfolioModal" aria-labelledby="profile-title">
         <div class="profile-bar">
-          <strong>Portfolio</strong>
+          <strong id="profile-title">Portfolio</strong>
           <button id="portfolio_closeBtn" aria-label="Close portfolio" autofocus>&times;</button>
         </div>
         <div class="profile-body">
-          <h2 id="profile-title">Jordan Brinkman</h2>
-          <strong>Software engineer &amp; IT consultant · Bloomington, Indiana</strong>
+          <h3>My Work</h3>
+          <div class="profile-work">
+            <a href="https://jobtrackr.online" target="_blank" rel="noopener">
+              <img src="./assets/jobtrack.png" alt="" />
+              <span>JobTrackr ↗</span>
+              <small>Track job applications in one place.</small>
+            </a>
+            <a href="https://realmart.shop" target="_blank" rel="noopener">
+              <img src="./assets/realm_website.png" alt="" />
+              <span>RealmArt ↗</span>
+              <small>Browse the online art shop.</small>
+            </a>
+          </div>
           <h3>Local AI</h3>
           <div class="profile-work">
             <a href="https://github.com/jbrink90/local-inference-evaluation" target="_blank" rel="noopener">
+              <img src="./assets/developing.svg" alt="" />
               <span>Local Inference Evaluation ↗</span>
               <small>Compare 20 RTX 3060 configurations and check how accurately local models call tools.</small>
               <em>Python</em>
             </a>
             <a href="https://github.com/jbrink90/anker_powerconf_ai_assistant" target="_blank" rel="noopener">
+              <img src="./assets/connect.svg" alt="" />
               <span>PowerConf Voice Assistant ↗</span>
               <small>Turn a speakerphone into a voice assistant that listens for a wake word and lets you interrupt replies.</small>
               <em>Python · Raspberry Pi</em>
             </a>
             <a href="https://github.com/jbrink90/ollama-monitor" target="_blank" rel="noopener">
+              <img src="./assets/ollamamonitor.png" alt="" />
               <span>Ollama Monitor ↗</span>
               <small>See which Ollama models are running locally from a desktop or browser dashboard.</small>
               <em>Tauri · Next.js</em>
@@ -103,26 +117,31 @@
           <h3>System tools</h3>
           <div class="profile-work">
             <a href="https://github.com/jbrink90/SelfHealingWindows" target="_blank" rel="noopener">
+              <img src="./assets/support.svg" alt="" />
               <span>SelfHealingWindows ↗</span>
               <small>Track CPU, memory, disk and GPU usage and let an AI agent decide when to stop a process.</small>
               <em>Node.js</em>
             </a>
             <a href="https://github.com/jbrink90/whatsinstalled" target="_blank" rel="noopener">
+              <img src="./assets/developing.svg" alt="" />
               <span>What’s Installed? ↗</span>
               <small>Separate apps you installed from those bundled with your Linux distribution before a backup.</small>
               <em>Linux</em>
             </a>
             <a href="https://github.com/jbrink90/steamdeck_superdimmer" target="_blank" rel="noopener">
+              <img src="./assets/design.svg" alt="" />
               <span>Steam Deck Superdimmer ↗</span>
               <small>Dim the Steam Deck screen below the minimum setting on its brightness slider.</small>
               <em>Python</em>
             </a>
             <a href="https://github.com/jbrink90/SysInfoAPI" target="_blank" rel="noopener">
+              <img src="./assets/support.svg" alt="" />
               <span>System Info API ↗</span>
               <small>Inspect hardware and installed software through a web interface backed by an API.</small>
               <em>React · Node.js</em>
             </a>
             <a href="https://github.com/jbrink90/IPData_DB" target="_blank" rel="noopener">
+              <img src="./assets/connect.svg" alt="" />
               <span>IPData Lookup ↗</span>
               <small>Look up IP addresses locally and query IPData when the database has no match.</small>
               <em>Python</em>
@@ -131,28 +150,30 @@
           <h3>Web apps & ride wait times</h3>
           <div class="profile-work">
             <a href="https://github.com/jbrink90/job_tracker_node_react" target="_blank" rel="noopener">
+              <img src="./assets/jobtrack.png" alt="" />
               <span>JobTrackr ↗</span>
               <small>Track job applications in a web app backed by SQLite.</small>
               <em>React · Express · SQLite</em>
             </a>
             <a href="https://github.com/jbrink90/WaitTimes_Scraper" target="_blank" rel="noopener">
+              <img src="./assets/developing.svg" alt="" />
               <span>Ride Wait Time Scraper ↗</span>
               <small>Collect and store ride wait times from Disney World and Universal Studios.</small>
               <em>JavaScript</em>
             </a>
             <a href="https://github.com/jbrink90/WaitTimes_API" target="_blank" rel="noopener">
+              <img src="./assets/connect.svg" alt="" />
               <span>Wait Times API ↗</span>
               <small>Serve stored ride wait times from MongoDB through a Node.js API.</small>
               <em>Node.js · MongoDB</em>
             </a>
             <a href="https://github.com/jbrink90/UniversalWaitTimes" target="_blank" rel="noopener">
+              <img src="./assets/design.svg" alt="" />
               <span>Universal on Pebble ↗</span>
               <small>Check Universal Studios Florida ride waits from a Pebble watch.</small>
               <em>JavaScript · Pebble</em>
             </a>
           </div>
-          <p><a href="https://jobtrackr.online">Visit JobTrackr</a> · <a href="https://realmart.shop">Visit RealmArt</a></p>
-          <a href="mailto:jordan@jordanbrinkman.com">Email me</a> &nbsp; · &nbsp; <a href="https://github.com/jbrink90">More on GitHub ↗</a>
         </div>
       </dialog>
       <header id="heroHeader" class="relative overflow-hidden">

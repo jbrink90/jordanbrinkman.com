@@ -35,6 +35,13 @@ html:has(#portfolioModal[open]) { overflow: hidden; }
 .profile-work a { padding: 16px; background: #142921; border-radius: 12px; font-weight: bold; }
 .profile-work a:hover { outline: 1px solid #59ffb9; }
 .profile-work a { display: flex; flex-direction: column; }
+.profile-work img {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+.profile-body h3:first-child { margin-top: 0; }
 .profile-work em { margin-top: auto; padding-top: 14px; font: 13px monospace; color: #a8d8c3; }
 .profile-work small { display: block; font-weight: normal; margin-bottom: 0; }
 /* Custom styles for animations and effects not covered by Tailwind */
