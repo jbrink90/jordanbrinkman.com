@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=0.9, viewport-fit=cover"
+    />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta
+      name="description"
+      content="Jordan Brinkman, a savvy Software Engineer and IT Guru from Bloomington, IN, specializes in crafting innovative tech solutions for modern business challenges."
+    />
+    <meta name="msvalidate.01" content="CF1CAF93A6688165A31D12436CDECB9B" />
+    <meta name="language" content="English" />
+    <meta
+      name="keywords"
+      content="Jordan Brinkman, software development, software engineer, bloomington, indiana, university, business, consultant, hiring"
+    />
+    <title>Jordan Brinkman - Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+                background: '#111111',
+                accent: '#00ff94',
+                accentLight: '#59ffb9',
+                accentCyan: '#64fcd9',
+                accentPale: '#93ffd0',
+                greenDark: '#00372b',
+            },
+            fontFamily: {
+                mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', '"Liberation Mono"', '"Courier New"', 'monospace'],
+            },
+            spacing: {
+                '128': '32rem',
+            },
+            screens: {
+                'sm': '36em',   // 576px
+                'md': '48em',   // 768px
+                'lg': '62em',   // 992px
+                'xl': '75em',   // 1200px
+                '2xl': '87.5em', // 1400px
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./style.css?v=2" />
+    <link rel="manifest" href="manifest.json" />
+    <script src="./sweet-scroll.min.js" defer></script>
+    <script src="./index.js" defer></script>
+  </head>
+  <body class="bg-background text-white font-mono">
+    <main>
+      <div id="resumeModal" class="hidden fixed inset-0 z-[1000] bg-black/70 items-center justify-center">
+        <div id="resume_modal_content" class="hidden flex-col relative bg-black rounded-lg p-5 shadow-lg border-2 border-accent w-[400px] h-[400px]">
+          <span id="resume_closeBtn" class="absolute top-2.5 right-4 text-2xl cursor-pointer">&times;</span>
+          <h2>Resume</h2>
+          <br />
+          <a
+            class="text-accentCyan no-underline"
+            href="./assets/JordanBrinkman_Resume.docx"
+            download="JordanBrinkman_Resume.docx"
+            >Download Resume (.DOCX)</a
+          >
+          <a
+            class="text-accentCyan no-underline"
+            href="./assets/JordanBrinkman_Resume.pdf"
+            download="JordanBrinkman_Resume.pdf"
+            >Download Resume (.PDF)</a
+          >
+        </div>
+      </div>
+
+      <div id="portfolioModal" class="hidden fixed inset-0 z-[1000] bg-black/70 items-center justify-center">
+        <div
+          id="portfolio_modal_content"
+          class="hidden flex-col md:flex-row relative bg-black rounded-lg p-5 shadow-lg border-2 border-accent w-[80%] h-[60%] overflow-y-auto justify-evenly items-center"
+        >
+          <span id="portfolio_closeBtn" class="absolute top-2.5 right-4 text-2xl cursor-pointer">&times;</span>
+
+          <div class="text-center porfolioMain mb-8 md:mb-0 md:flex-1 flex flex-col items-center justify-center">
+            <a href="https://github.com/jbrink90/ollama-monitor" target="_blank" class="text-accent hover:text-accentLight no-underline flex flex-col items-center justify-center">
+              <img
+                src="./assets/ollamamonitor.png"
+                alt="Ollama-Monitor GitHub"
+                class="max-w-[200px] md:max-w-[30%]"
+              />
+              <span class="mt-2">Ollama-Monitor</span></a
+            >
+          </div>
+          <div class="text-center porfolioMain mb-8 md:mb-0 md:flex-1 flex flex-col items-center justify-center">
+            <a href="https://jobtrackr.online" target="_blank" class="text-accent hover:text-accentLight no-underline flex flex-col items-center justify-center">
+              <img src="./assets/jobtrack.png" alt="JobTrackr.online Logo" class="max-w-[200px] md:max-w-[30%]" />
+              <span class="mt-2">www.JobTrackr.online</span>
+            </a>
+          </div>
+          <div class="text-center porfolioMain mb-8 md:mb-0 md:flex-1 flex flex-col items-center justify-center">
+            <a href="https://realmart.shop" target="_blank" class="text-accent hover:text-accentLight no-underline flex flex-col items-center justify-center">
+              <img
+                src="./assets/realm_website.png"
+                alt="RealmArt.shop Website"
+                class="max-w-[200px] md:max-w-[30%]"
+              />
+              <span class="mt-2">www.RealmArt.shop</span></a
+            >
+          </div>
+        </div>
+      </div>
+
+      <header id="heroHeader" class="relative overflow-hidden">
+        <nav id="navBar" class="fixed w-[95%] top-0 left-0 z-[999] backdrop-blur-[25px] py-12">
+          <div class="block mx-auto w-[90%] sm:max-w-[540px] md:max-w-[760px] lg:max-w-[960px] xl:max-w-[1140px] 2xl:max-w-[1320px]">
+            <button type="button" id="hamburgerBtn" class="flex flex-col justify-between relative w-[35px] h-[35px] bg-transparent border-none rounded cursor-pointer ml-auto overflow-hidden sm:hidden">
+              <span class="nav_hamburger-top"></span>
+              <span class="nav_hamburger-center"></span>
+              <span class="nav_hamburger-bottom"></span>
+            </button>
+            <ul id="navList" class="nav_list">
+              <li class="nav_list-item">
+                <a class="nav_list-link active" href="#home"
+                  >&lt;Home &sol;&gt;</a
+                >
+              </li>
+              <li class="nav_list-item">
+                <a class="nav_list-link" href="#services"
+                  >&lt;Services &sol;&gt;</a
+                >
+              </li>
+              <li class="nav_list-item">
+                <a class="nav_list-link" href="#links">&lt;Links &sol;&gt;</a>
+              </li>
+              <li class="nav_list-item">
+                <a class="nav_list-link" href="#contact"
+                  >&lt;Contact &sol;&gt;</a
+                >
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <section id="home" class="header_container container h-screen flex items-center relative sm:max-w-[540px] md:max-w-[760px] lg:max-w-[960px] xl:max-w-[1140px] 2xl:max-w-[1320px]">
+          <div class="header_left w-full max-w-[900px]">
+            <span class="header_sup-text inline-flex font-semibold text-[1.2rem]">Hello There! My name is</span>
+            <h1 class="header_title uppercase font-extrabold text-[5rem] leading-none flex flex-col sm:flex-row">
+              <span class="header_title-1 sm:mr-6" data-role="JORDAN">Jordan</span>
+              <span class="header_title-2" data-role="BRINKMAN">Brinkman</span>
+            </h1>
+            <p class="header_msg font-light text-[1.6rem] mt-6 leading-[1.8]">
+              As a software developer, my passion lies in engineering innovative
+              server-side solutions and developing seamless user experiences to
+              support them.
+            </p>
+            <a href="#" class="header_resume inline-flex rounded-lg no-underline bg-[#37ae7c] py-3 px-4 font-bold text-white mt-20 relative" id="resumeButton">Resume</a>
+          </div>
+          <div class="header_right absolute right-0 -z-10 opacity-30 hidden sm:block lg:w-[500px] lg:top-9">
+            <img src="./assets/header.svg" alt="Header illustration" class="w-full" />
+          </div>
+        </section>
+        <span class="header_bg absolute bottom-0 left-0 w-full h-[350px] bg-gradient-to-t from-background to-transparent -z-10"></span>
+      </header>
+
+      <section id="services" class="section container flex flex-col items-center pb-28 xl:mb-52 sm:max-w-[540px] md:max-w-[760px] lg:max-w-[960px] xl:max-w-[1140px] 2xl:max-w-[1320px]">
+        <h2 class="section_title font-extrabold text-[5rem] lg:text-[8rem] relative">Services</h2>
+        <div class="service-cards flex flex-col items-center md:flex-row md:flex-wrap md:justify-evenly w-full mt-40">
+          <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
+            <span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
+              <img src="./assets/developing.svg" alt="Development" class="w-full pointer-events-none" />
+            </span>
+            <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">Development</h3>
+            <p class="service-card_msg font-semibold text-[1.4rem] leading-[1.6]">
+              Custom software development services tailored to your specific
+              needs.
+            </p>
+            <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span>
+          </article>
+          <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
+            <span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
+              <img src="./assets/support.svg" alt="Consulting" class="w-full pointer-events-none" />
+            </span>
+            <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">Consulting</h3>
+            <p class="service-card_msg font-semibold text-[1.4rem] leading-[1.6]">
+              20 years of IT experience on your side.
+            </p>
+            <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span>
+          </article>
+          <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
+            <span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
+              <img src="./assets/design.svg" alt="E-Commerce" class="w-full pointer-events-none" />
+            </span>
+            <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">E-Commerce</h3>
+            <p class="service-card_msg font-semibold text-[1.4rem] leading-[1.6]">
+              With experience in WooCommerce, your online shop is just a click
+              away.
+            </p>
+            <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span>
+          </article>
+        </div>
+      </section>
+
+      <section id="links" class="section container flex flex-col items-center pb-28 xl:mb-52 sm:max-w-[540px] md:max-w-[760px] lg:max-w-[960px] xl:max-w-[1140px] 2xl:max-w-[1320px]">
+        <h2 class="section_title font-extrabold text-[5rem] lg:text-[8rem] relative">Links</h2>
+        <div class="service-cards flex flex-col items-center md:flex-row md:flex-wrap md:justify-evenly w-full mt-40">
+          <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
+            <a id="resumeLink" class="no-underline"
+              ><span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
+                <img src="./assets/developing.svg" alt="Resume" class="w-full pointer-events-none" />
+              </span>
+              <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">Resume</h3>
+              <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span
+            ></a>
+          </article>
+          <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
+            <a id="portfolioLink" class="no-underline"
+              ><span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
+                <img src="./assets/developing.svg" alt="Portfolio" class="w-full pointer-events-none" />
+              </span>
+              <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">Portfolio</h3>
+              <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span
+            ></a>
+          </article>
+
+          <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
+            <a href="https://github.com/jbrink90" target="_blank" class="no-underline"
+              ><span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
+                <img src="./assets/design.svg" alt="GitHub" class="w-full pointer-events-none" />
+              </span>
+              <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">GitHub</h3>
+              <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span
+            ></a>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section container flex flex-col items-center pb-28 xl:mb-52 sm:max-w-[540px] md:max-w-[760px] lg:max-w-[960px] xl:max-w-[1140px] 2xl:max-w-[1320px]">
+        <h2 class="section_title font-extrabold text-[5rem] lg:text-[8rem] relative">Let's Connect</h2>
+        <div class="contact flex flex-col items-center lg:flex-row lg:justify-between w-full mt-40 pb-20">
+          <form class="contact_form w-full max-w-[450px] mx-auto lg:w-[40%] lg:mx-0 lg:mr-auto">
+            <div class="contact_field-wrapper mb-20">
+              <label for="contactNameTxt" class="text-[1.6rem] font-bold cursor-pointer mb-2 inline-flex">Name:</label>
+              <input id="contactNameTxt" type="text" placeholder="Your name" class="text-[1.6rem] font-semibold text-white rounded-lg bg-transparent outline-none block w-full py-6 px-4 border-2 border-dashed border-accentCyan focus:border-solid hover:border-solid" />
+            </div>
+            <div class="contact_field-wrapper mb-20">
+              <label for="contactDescriptionTxt" class="text-[1.6rem] font-bold cursor-pointer mb-2 inline-flex">Message:</label>
+              <textarea
+                id="contactDescriptionTxt"
+                placeholder="Your message"
+                class="text-[1.6rem] font-semibold text-white rounded-lg bg-transparent outline-none block w-full py-4 px-4 border-2 border-dashed border-accentCyan resize-none h-[150px] leading-[1.6] focus:border-solid hover:border-solid"
+              ></textarea>
+            </div>
+
+            <button type="submit" id="send_mail_btn" class="contact_submit-btn uppercase border-none cursor-pointer py-8 px-8 rounded-lg font-bold font-inherit text-[1.6rem] bg-accentCyan w-full relative text-background">
+              Submit
+            </button>
+          </form>
+          <span class="contact_illustration hidden lg:flex lg:w-[60%] lg:max-w-[450px] lg:ml-auto relative">
+            <img src="./assets/connect.svg" class="pointer-events-none w-full" />
+          </span>
+        </div>
+      </section>
+
+      <footer class="footer text-[1.4rem] text-white font-bold backdrop-blur-[75px] text-center py-3.5">
+        &copy; <span id="copyright-year">2026</span> Jordan Brinkman
+      </footer>
+    </main>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-QRBFL1Y3JJ"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-QRBFL1Y3JJ");
+    </script>
+  </body>
+</html>
