@@ -1,4 +1,3 @@
-
 ### AutoSSL-Satellite Don't Edit Below This Line ###
 <IfModule mod_rewrite.c>
 	RewriteEngine On
@@ -9,9 +8,17 @@
 </IfModule>
 ### AutoSSL-Satellite Don't Edit Above This Line ###
 
+# Disable directory browsing
 Options -Indexes
 
-# Prevent access to hidden files like .git, .env, etc.
+# Block access to Git directories and their contents
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.git(/|$) - [F,L,NC]
+</IfModule>
+
+# Prevent access to hidden files like .env, .gitignore,
+# .cpanel.yml, .htaccess, and other configuration files
 <FilesMatch "^\.">
     Require all denied
 </FilesMatch>
