@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" sizes="128x128" href="../images/jbicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#111111">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-QRBFL1Y3JJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ollama Monitor – Track Loaded Models and VRAM Usage | Jordan Brinkman</title>
+  <meta name="description" content="See which Ollama models are loaded, how much GPU memory each uses, and when they’ll unload. Follow along in a browser or an always-on-top desktop widget.">
+  <link rel="canonical" href="https://jordanbrinkman.com/projects/ollama-monitor.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jordanbrinkman.com/projects/ollama-monitor.html">
+  <meta property="og:title" content="Ollama Monitor – Track Loaded Models and VRAM Usage | Jordan Brinkman">
+  <meta property="og:description" content="See which Ollama models are loaded, how much GPU memory each uses, and when they’ll unload. Follow along in a browser or an always-on-top desktop widget.">
+  <meta property="og:image" content="https://jordanbrinkman.com/images/ollamamonitor.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/projects.css?v=8">
+  <script src="../js/page-nav.js" defer></script>
+  <script src="../js/sweet-scroll.min.js" defer></script>
+  <script src="../js/smooth-scroll.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jordanbrinkman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://jordanbrinkman.com/projects/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ollama Monitor",
+          "item": "https://jordanbrinkman.com/projects/ollama-monitor.html"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <nav id="top" aria-label="Site navigation" tabindex="-1">
+    <a class="page-back" href="./index.html">← Back</a>
+    <a class="page-name" href="../index.html">Jordan Brinkman</a>
+    <a href="./index.html">Projects</a>
+  </nav>
+  <main>
+    <header>
+      <div>
+        <em>Tauri · Next.js</em>
+        <h1>Ollama Monitor</h1>
+        <p>See how much VRAM each loaded Ollama model occupies and when it will unload, right from your desktop or browser.</p>
+        <a href="https://github.com/jbrink90/ollama-monitor">View on GitHub ↗</a>
+      </div>
+      <img src="../images/ollamamonitor.png" alt="">
+    </header>
+    <article>
+      <h2>Which models are still in memory?</h2>
+      <p>After switching between models, you might wonder why GPU memory is still full. Ollama Monitor shows which models are loaded, how much memory each uses on the GPU, and when Ollama expects to unload them.</p>
+      <h2>Keep an eye on a run</h2>
+      <p>Pin the desktop widget above your editor while testing prompts, or open the dashboard in a browser to compare model sizes and context lengths. You can adjust how often the dashboard refreshes.</p>
+      <h2>How it works</h2>
+      <p>The dashboard compares the models installed locally through <code>/api/tags</code> with the models currently loaded through <code>/api/ps</code>. It uses the reported model size and VRAM usage to show how memory is split between the CPU and GPU.</p>
+      <section class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <details>
+          <summary>Why is Ollama still using VRAM after a reply finishes?</summary>
+          <div><p>Ollama can keep a model in memory to answer the next prompt without reloading it. Check the expiration time in the dashboard. Send another prompt before that time and watch how the expiration changes.</p></div>
+        </details>
+        <details>
+          <summary>Does 100% GPU mean the GPU is working at full speed?</summary>
+          <div><p>The percentage shows where the model lives. A model can fit entirely in GPU memory and sit idle between prompts. To check how busy the GPU is, compare that figure with a utilization reading from your operating system.</p></div>
+        </details>
+        <details>
+          <summary>Why does a model appear in my library but not in the running list?</summary>
+          <div><p>The library lists models stored on disk. The running list shows what’s in memory right now. Open a model, send a prompt, and check the dashboard again after the next refresh.</p></div>
+        </details>
+      </section>
+    </article>
+    <a class="back-to-top" href="#top">Back to top ↑</a>
+  </main>
+</body>
+</html>

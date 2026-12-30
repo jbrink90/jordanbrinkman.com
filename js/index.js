@@ -12,74 +12,45 @@ let currentActiveLink = document.querySelector(".nav_list-link.active");
 
 document.getElementById("copyright-year").textContent = new Date().getFullYear();
 
-// Modal utility functions
-const openModal = (modalId, contentId) => {
-  const modal = document.getElementById(modalId);
-  const content = document.getElementById(contentId);
-  modal.style.display = "flex";
-  content.style.display = "flex";
-};
+function setupDialog(dialog, triggers) {
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      dialog.showModal();
+      dialog.querySelector(".profile-body").scrollTop = 0;
+    });
+  });
+  dialog.querySelector(".profile-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) {
+      dialog.close();
+    }
+  });
+}
 
-const closeModal = (modalId, contentId) => {
-  const modal = document.getElementById(modalId);
-  const content = document.getElementById(contentId);
-  modal.style.display = "none";
-  content.style.display = "none";
-};
-
-// Resume listeners
-document.getElementById("resume_closeBtn").addEventListener("click", () => {
-  closeModal("resumeModal", "resume_modal_content");
-});
-document.getElementById("resumeLink").addEventListener("click", () => {
-  openModal("resumeModal", "resume_modal_content");
-});
-document.getElementById("resumeButton").addEventListener("click", () => {
-  openModal("resumeModal", "resume_modal_content");
-});
-
-// Portfolio listeners
-document.getElementById("portfolio_closeBtn").addEventListener("click", () => {
-  closeModal("portfolioModal", "portfolio_modal_content");
-});
-document.getElementById("portfolioLink").addEventListener("click", () => {
-  openModal("portfolioModal", "portfolio_modal_content");
-});
-
-// Combined window click listener for both modals
-window.addEventListener("click", (e) => {
-  const resumeModal = document.getElementById("resumeModal");
-  const portfolioModal = document.getElementById("portfolioModal");
-  
-  if (e.target === resumeModal) {
-    closeModal("resumeModal", "resume_modal_content");
-  }
-  if (e.target === portfolioModal) {
-    closeModal("portfolioModal", "portfolio_modal_content");
-  }
-});
+setupDialog(document.getElementById("resumeModal"), document.querySelectorAll("#resumeButton, #resumeLink"));
+setupDialog(document.getElementById("projectsModal"), document.querySelectorAll("#projectsLink"));
 
 document.getElementById("send_mail_btn").addEventListener("click", (event) => {
   event.preventDefault();
 
-  var mailtoString = "mailto:jordan@jordanbrinkman.com?subject=Website%20Connect";
-  mailtoString += "&body=Hello%20Jordan,%0D%0A%0D%0A";
+  const name = document.getElementById("contactNameTxt").value.trim();
+  const message = document.getElementById("contactDescriptionTxt").value.trim() ||
+    "I am interested in connecting with you.";
+  const body = ["Hello Jordan,", "", message];
+  if (name) body.push("", "Thanks, " + name);
 
-  if (document.getElementById('contactDescriptionTxt').value != "") {
-    mailtoString += document.getElementById('contactDescriptionTxt').value;
-  } else {
-    mailtoString += "I%20am%20interested%20in%20connecting%20with%20you.";
-  }
-
-  if (document.getElementById('contactNameTxt').value != "") {
-    mailtoString += "%0D%0A%0D%0AThanks,%20" + document.getElementById('contactNameTxt').value;
-  }
+  const mailtoString = "mailto:jordan@jordanbrinkman.com?subject=Website%20Connect&body=" +
+    encodeURIComponent(body.join("\r\n"));
   var mailLink = document.createElement('a');
   mailLink.href = mailtoString;
   mailLink.style.display = 'none';
   mailLink.target = "_blank";
   document.body.appendChild(mailLink);
   mailLink.click();
+  mailLink.remove();
 });
 
 // Remove the active state once the breakpoint is reached
@@ -197,11 +168,4 @@ SERVICE_BOXES.forEach((service) => {
     moveBG(LEFT, TOP);
     currentServiceBG = null;
   });
-});
-
-// Handles smooth scrolling
-new SweetScroll({
-  trigger: ".nav_list-link",
-  easing: "easeOutQuint",
-  offset: NAV_BAR.getBoundingClientRect().height - 80,
 });

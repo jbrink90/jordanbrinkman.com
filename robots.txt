@@ -5,3 +5,4 @@ Crawl-delay: 10
 
 User-agent: SemrushBot
 Disallow: /
+Sitemap: https://jordanbrinkman.com/sitemap.xml

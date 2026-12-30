@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" sizes="128x128" href="../images/jbicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#111111">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-QRBFL1Y3JJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Engineering Blog | Jordan Brinkman</title>
+  <meta name="description" content="Notes by Jordan Brinkman on local AI, tool calling, and the trade-offs between smaller prompts and reliable responses.">
+  <link rel="canonical" href="https://jordanbrinkman.com/blog/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jordanbrinkman.com/blog/index.html">
+  <meta property="og:title" content="Software Engineering Blog | Jordan Brinkman">
+  <meta property="og:description" content="Notes by Jordan Brinkman on local AI, tool calling, and the trade-offs between smaller prompts and reliable responses.">
+  <meta property="og:image" content="https://jordanbrinkman.com/images/inference.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/projects.css?v=8">
+  <script src="../js/page-nav.js" defer></script>
+  <script src="../js/sweet-scroll.min.js" defer></script>
+  <script src="../js/smooth-scroll.js" defer></script>
+</head>
+<body>
+  <nav id="top" aria-label="Site navigation" tabindex="-1">
+    <a class="page-back" href="../index.html">← Back</a>
+    <a class="page-name" href="../index.html">Jordan Brinkman</a>
+    <h1 aria-current="page">Blog</h1>
+  </nav>
+  <main>
+    <div class="profile-work" style="margin-top: 20px">
+            <a href="local-inference.html">
+              <img src="../images/inference.png" alt="" />
+              <span>Can I cut prompt tokens by 70% without breaking AI tool calls? →</span>
+              <small>I tested Qwen3 with 19 tools and 24 prompts. Compact JSON saved 68.2% of input tokens, but one missing field caused all 10 strict failures.</small>
+              <em>Python</em>
+            </a>
+    </div>
+    <a class="back-to-top" href="#top">Back to top ↑</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" sizes="128x128" href="../images/jbicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#111111">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-QRBFL1Y3JJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobTrackr – Job Application Tracker with LinkedIn Import | Jordan Brinkman</title>
+  <meta name="description" content="Import a LinkedIn job posting, save the description, and filter applications by company. See how JobTrackr uses React, TypeScript, and Supabase Postgres.">
+  <link rel="canonical" href="https://jordanbrinkman.com/projects/jobtrackr.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jordanbrinkman.com/projects/jobtrackr.html">
+  <meta property="og:title" content="JobTrackr – Job Application Tracker with LinkedIn Import | Jordan Brinkman">
+  <meta property="og:description" content="Import a LinkedIn job posting, save the description, and filter applications by company. See how JobTrackr uses React, TypeScript, and Supabase Postgres.">
+  <meta property="og:image" content="https://jordanbrinkman.com/images/jobtrackr-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/projects.css?v=8">
+  <script src="../js/page-nav.js" defer></script>
+  <script src="../js/sweet-scroll.min.js" defer></script>
+  <script src="../js/smooth-scroll.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jordanbrinkman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://jordanbrinkman.com/projects/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JobTrackr",
+          "item": "https://jordanbrinkman.com/projects/jobtrackr.html"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <nav id="top" aria-label="Site navigation" tabindex="-1">
+    <a class="page-back" href="./index.html">← Back</a>
+    <a class="page-name" href="../index.html">Jordan Brinkman</a>
+    <a href="./index.html">Projects</a>
+  </nav>
+  <main>
+    <header>
+      <div>
+        <em>React · TypeScript · Express · Supabase Postgres</em>
+        <h1>JobTrackr</h1>
+        <p>JobTrackr is a job application tracker that imports LinkedIn postings and keeps the job description handy for interview prep.</p>
+        <a href="https://job-tracker-node-react-frontend.vercel.app/">Launch JobTrackr ↗</a>
+        <span aria-hidden="true"> · </span>
+        <a href="https://github.com/jbrink90/job_tracker_node_react">View on GitHub ↗</a>
+      </div>
+      <img src="../images/jobtrackr-card.png" alt="">
+    </header>
+    <article>
+      <h2>From job posting to landing the job</h2>
+      <p>By the time you get an interview, the company may have removed the LinkedIn posting, hidden it from public view, or changed the job description. Even if your bookmark still works, the responsibilities and qualifications you see today might differ from the ones you applied for.</p>
+      <p>Paste the LinkedIn URL into JobTrackr when you apply, and it saves a copy of the posting with your application. A few weeks later, you can revisit the exact wording that caught your eye, pick out examples from your experience, and jot down questions for the interview.</p>
+      <h2>Finding the right record</h2>
+      <p>Before an interview, filter the grid by company and pull up the job description. Markdown formatting keeps responsibilities and qualifications readable alongside the application details.</p>
+      <h2>Behind the application list</h2>
+      <p>The React and TypeScript interface uses a Material UI data grid for sorting and filtering. Express handles server requests, and Supabase provides Postgres storage and passwordless email sign-in.</p>
+      <section class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <details>
+          <summary>Why not just use Excel and Word to track applications?</summary>
+          <div><p>Excel works well for keeping a list, and Word gives you room for the full job description. I wanted to answer two questions in the same place. “Where did I apply?” takes a quick scan of the grid. “What did they ask for?” takes a closer read with one click.</p>
+          <p>With JobTrackr, I can filter by company, open the role, and read the original requirements without hunting for a separate document. Markdown lets me keep my notes, company research, and interview talking points right alongside the job description. A few headings and bullet points make it easy to update everything as I go.</p></div>
+        </details>
+        <details>
+          <summary>What happens if a job listing disappears before my interview?</summary>
+          <div><p>JobTrackr saves the details you import. You can open the application and read the saved description even if the original link stops working. I’d check the imported text against the posting while it’s still available, especially the qualifications and salary range.</p></div>
+        </details>
+        <details>
+          <summary>How much detail can I track during the interview process?</summary>
+          <div><p>I wanted to see at a glance whether I had a first interview coming up or had already made it to a technical round. <strong>Status</strong> includes options like Interview Scheduled, First Interview, Technical Interview, and Manager Interview. It also covers stages like Researching and Negotiating Offer. <strong>Last Updated</strong> shows when I last changed the entry.</p></div>
+        </details>
+
+      </section>
+    </article>
+    <a class="back-to-top" href="#top">Back to top ↑</a>
+  </main>
+</body>
+</html>
