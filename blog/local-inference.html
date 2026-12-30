@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-QRBFL1Y3JJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Tool Calling Benchmark: Native vs. Compact JSON | Jordan Brinkman</title>
+  <meta name="description" content="Compact JSON saved a median of 68.25% of prompt tokens in 120 paired Qwen3 trials. All 10 strict failures came from one custom tool. See the raw replies.">
+  <link rel="canonical" href="https://jordanbrinkman.com/blog/local-inference.html">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jordanbrinkman.com/blog/local-inference.html">
+  <meta property="og:title" content="Can I cut prompt tokens by 70% without breaking AI tool calls?">
+  <meta property="og:description" content="Compact JSON saved a median of 68.25% of prompt tokens in 120 paired Qwen3 trials. All 10 strict failures came from one custom tool. See the raw replies.">
+  <meta property="og:image" content="https://jordanbrinkman.com/assets/tool-calling-benchmark.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Native tool definitions used 192,315 prompt tokens. Compact JSON used 61,155 across the same 120 requests.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../projects/projects.css?v=4">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jordanbrinkman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://jordanbrinkman.com/blog/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Tool Calling Benchmark",
+          "item": "https://jordanbrinkman.com/blog/local-inference.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Can I cut prompt tokens by 70% without breaking AI tool calls?",
+      "description": "Compact JSON saved a median of 68.25% of prompt tokens in 120 paired Qwen3 trials. All 10 strict failures came from one custom tool. See the raw replies.",
+      "mainEntityOfPage": "https://jordanbrinkman.com/blog/local-inference.html",
+      "url": "https://jordanbrinkman.com/blog/local-inference.html",
+      "image": [
+        "https://jordanbrinkman.com/assets/tool-calling-benchmark.png"
+      ],
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Jordan Brinkman",
+        "url": "https://jordanbrinkman.com/"
+      },
+      "articleSection": "Local AI benchmarks",
+      "citation": [
+        "https://github.com/jbrink90/local-inference-evaluation/tree/HEAD/compact-v1",
+        "https://github.com/jbrink90/local-inference-evaluation/blob/HEAD/compact-v1/evidence/tool_contract/results.jsonl"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="benchmark">
+  <nav><a href="../">← Jordan Brinkman</a><a href="./index.html">Blog</a></nav>
+  <main>
+    <header>
+      <div>
+        <em>Local AI benchmark · By <a href="../">Jordan Brinkman</a></em>
+        <h1>Can I cut prompt tokens by 70% without breaking AI tool calls?</h1>
+        <p>My app sent a manual for 19 tools with every question. I replaced it with a short directory and asked Qwen3 to reply in JSON. The model picked the right action every time. One missing field accounted for all ten rejected replies.</p>
+        <a href="#results">See the results ↓</a> · <a href="#evidence">Check the data ↓</a>
+      </div>
+      <img src="../assets/inference.png" alt="" fetchpriority="high">
+    </header>
+    <article>
+      <h2 id="results">How much prompt space did compact JSON save?</h2>
+      <div class="result"><strong>68.25%</strong> median reduction in prompt tokens across 120 paired trials</div>
+      <p>Across the full run, the prompt token count fell from 192,315 to 61,155. That saved 131,160 tokens altogether, or about 1,093 per request. The overall reduction was <strong>68.2%</strong>, far more than I expected.</p>
+      <table>
+        <caption>Qwen3 tool calling benchmark · 19 tools, 120 requests per format</caption>
+        <thead><tr><th scope="col">Format</th><th scope="col">Prompt tokens</th><th scope="col">Strict passes</th><th scope="col">Relaxed passes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Native</th><td>192,315</td><td>120/120</td><td>—</td></tr>
+          <tr><th scope="row">Compact</th><td>61,155</td><td>110/120</td><td>120/120</td></tr>
+        </tbody>
+      </table>
+      <p>The relaxed check applied only to compact replies. Native replies all passed on the first check.</p>
+      <p>How much would that save on a long conversation? Imagine sending the same tool list with a ten-page document. Trimming the list frees up roughly the same number of tokens, but the document now accounts for most of the input. The percentage drops.</p>
+      <h2 id="failures">One missing field explained all ten failures</h2>
+      <p>I built <code>model_unload</code> to remove the active model from memory. It takes no arguments. When I looked at the two prompts that asked for it, I found the same reply in all five repetitions of each prompt.</p>
+      <figure class="tool-example">
+        <figcaption>What the model returned</figcaption>
+        <pre><code>{"tool":"model_unload"}</code></pre>
+        <figcaption>What the strict parser expected</figcaption>
+        <pre><code>{"tool":"model_unload",<mark>"input":{}</mark>}</code></pre>
+      </figure>
+      <p>To a person, both lines say the same thing. My strict parser required the <code>input</code> field even when it was empty. That single omission brought the compact pass rate down to <strong>91.7%</strong>. A relaxed parser treated the missing input as an empty object and accepted all ten.</p>
+      <p>That distinction changed what I’d test before putting a tool into an app. I’d include a case where the tool takes no arguments, then check whether the client accepts the exact reply the model produces.</p>
+      <h2 id="method">How I tested native tool calls against compact JSON</h2>
+      <p id="gpu">I ran every test on the same NVIDIA RTX 3060 with 12 GiB of VRAM. The <a href="https://github.com/jbrink90/local-inference-evaluation/tree/HEAD/model-benchmarks">GPU benchmark</a> compared timing and lookup results across 20 configurations. Those checks were scored separately from the 240 replies in the tool calling comparison.</p>
+      <p>I ran <code>Qwen3-30B-A3B-Instruct-2507</code> on 24 synthetic prompts, five times per format. Native requests included full tool definitions. Compact requests listed the tools in the system prompt and asked for a JSON reply.</p>
+      <p>Each format had 80 trials that called for a tool and 40 that called for a direct answer. The model chose correctly in both groups. I scored the replies without executing any tools or applying server repairs.</p>
+      <p>I changed the instructions and the response format together. To isolate the effect of shorter descriptions, I’d repeat the comparison with the same response format on both sides.</p>
+      <h2 id="evidence">Check the results without a GPU</h2>
+      <p>Download the <a href="https://github.com/jbrink90/local-inference-evaluation">local inference evaluation repository</a>. From its root, run these commands with Python 3.10 or newer to check the saved results.</p>
+      <pre><code>cd compact-v1
+python -B verify.py</code></pre>
+      <ul>
+        <li><a href="https://github.com/jbrink90/local-inference-evaluation/tree/HEAD/compact-v1">Benchmark setup and reproduction steps</a></li>
+        <li><a href="https://github.com/jbrink90/local-inference-evaluation/blob/HEAD/compact-v1/evidence/tool_contract/results.jsonl">All 240 recorded responses (JSONL)</a></li>
+        <li><a href="https://github.com/jbrink90/local-inference-evaluation/blob/HEAD/compact-v1/evidence/tool_contract/summary.md">Scoring summary and failure list</a></li>
+      </ul>
+
+      <!-- Add the Medium link when the article is published. -->
+      <h2 id="conclusion">Conclusion: Is prompt compression viable for local AI?</h2>
+      <p>Yes. I think compact tool definitions are worth pursuing, especially for apps that send the same long list of tools with every request. In this benchmark, I cut the total prompt token count by 68.2% and the model still chose the right action in all 120 compact trials. That leaves more room for conversation history on the same hardware.</p>
+      <p>What makes me optimistic is how specific the failures were. All ten came down to one missing field on a single custom tool. I’d start by testing whether the client can safely supply an empty input when a tool takes no arguments, while still rejecting a call that omits a required value.</p>
+      <p>Before making compression the default, I’d repeat the test with more models and real application prompts, keeping the reply format fixed. The result I’d look for is simple: fewer tokens going in and just as many usable tool calls coming back.</p>
+      <section class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <details>
+          <summary>What is the purpose of this study?</summary>
+          <div><p>I wanted to find out how much room I could free up for conversation history by shortening the tool descriptions sent to a local model. The practical question was whether my app could still use the replies as they came back. That’s why I measured both the number of prompt tokens and how often each reply passed the format check without repair.</p></div>
+        </details>
+        <details>
+          <summary>How did I bring prompt compression into RustingStrata?</summary>
+          <div><p>I first built a Python runner to compare the two formats. Then I added an optional <code>compact-v1</code> mode to my RustingStrata fork. An app can send full tool definitions and let the server shorten them, validate the reply, and attempt a repair. The table above shows how the original replies scored before that repair step.</p></div>
+        </details>
+        <details>
+          <summary>Does a 68.25% token saving mean replies were 68.25% faster?</summary>
+          <div><p>No. I counted the tokens going into the model. A smaller prompt leaves more room for conversation history, but the time to generate an answer also depends on the hardware, model, and length of the reply. I’d measure latency separately before promising a speedup.</p></div>
+        </details>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

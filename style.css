@@ -1,6 +1,6 @@
-html:has(#portfolioModal[open]) { overflow: hidden; }
-#portfolioLink { background: transparent; border: none; cursor: pointer; }
-#portfolioModal {
+html:has(.profile-dialog[open]) { overflow: hidden; }
+#projectsLink, #resumeLink { background: transparent; border: none; cursor: pointer; }
+.profile-dialog {
   margin: auto;
   padding: 0;
   width: min(92vw, 820px);
@@ -13,7 +13,7 @@ html:has(#portfolioModal[open]) { overflow: hidden; }
   border-radius: 18px;
   text-align: left;
 }
-#portfolioModal::backdrop { background: rgb(0 0 0 / 78%); }
+.profile-dialog::backdrop { background: rgb(0 0 0 / 78%); }
 .profile-bar {
   position: sticky;
   top: 0;
@@ -24,8 +24,45 @@ html:has(#portfolioModal[open]) { overflow: hidden; }
   background: #10251d;
   border-bottom: 1px solid #274337;
 }
-#portfolio_closeBtn { width: 44px; height: 44px; font-size: 28px; cursor: pointer; }
+.profile-close { width: 44px; height: 44px; font-size: 28px; cursor: pointer; }
 .profile-body { padding: clamp(18px, 4vw, 42px); line-height: 1.6; }
+#projectsModal[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+#projectsModal .profile-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 8px 8px 12px;
+  padding: clamp(10px, calc(4vw - 8px), 34px);
+  scrollbar-color: #499a76 #10251d;
+}
+#projectsModal .profile-body:focus-visible {
+  outline: 2px solid #59ffb9;
+  outline-offset: 2px;
+}
+#resumeModal { width: min(92vw, 540px); }
+#resume-title { font-size: 18px; color: #59ffb9; font-weight: 700; }
+.resume-downloads { display: grid; gap: 12px; padding: clamp(14px, 4vw, 28px); }
+.resume-downloads a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(10px, 3vw, 18px);
+  padding: clamp(12px, 3vw, 20px);
+  border: 1px solid #28513f;
+  border-radius: 12px;
+  background: #142921;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.resume-downloads a:is(:hover,:focus-visible) { background: #193b2e; border-color: #59ffb9; }
+.resume-downloads small { display: block; font-size: 13px; font-weight: 400; color: #c7d7cf; }
+.resume-format { background: #59ffb9; color: #0a1512; font: bold 14px/1 monospace; padding: 10px 0; width: 54px; text-align: center; border-radius: 6px; }
+.resume-downloads a:last-child .resume-format { background: #83defb; }
+.profile-close:hover { color: #59ffb9; }
 .profile-body h2 { font-size: clamp(30px, 6vw, 52px); line-height: 1.15; margin-bottom: 8px; }
 .profile-body h3 { font-size: 24px; margin: 28px 0 12px; }
 .profile-body :is(h2,h3,h4) { font-weight: 750; }

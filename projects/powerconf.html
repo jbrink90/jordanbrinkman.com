@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-QRBFL1Y3JJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-Hosted Voice Assistant with Raspberry Pi and Bluetooth | Jordan Brinkman</title>
+  <meta name="description" content="Host a local voice assistant with a Raspberry Pi and a Bluetooth speakerphone. See where your preferred AI harness fits into the conversation.">
+  <link rel="canonical" href="https://jordanbrinkman.com/projects/powerconf.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jordanbrinkman.com/projects/powerconf.html">
+  <meta property="og:title" content="Self-Hosted Voice Assistant with Raspberry Pi and Bluetooth | Jordan Brinkman">
+  <meta property="og:description" content="Host a local voice assistant with a Raspberry Pi and a Bluetooth speakerphone. See where your preferred AI harness fits into the conversation.">
+  <meta property="og:image" content="https://jordanbrinkman.com/assets/powerconf.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="projects.css?v=3">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jordanbrinkman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://jordanbrinkman.com/projects/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PowerConf Voice Assistant",
+          "item": "https://jordanbrinkman.com/projects/powerconf.html"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <nav><a href="../">← Jordan Brinkman</a><a href="./index.html">Projects</a></nav>
+  <main>
+    <header>
+      <div>
+        <em>Python · Raspberry Pi</em>
+        <h1>PowerConf Voice Assistant</h1>
+        <p>Talk to a local AI assistant through a Bluetooth speakerphone. A Raspberry Pi handles the audio while your own computer runs the conversation.</p>
+        <a href="https://github.com/jbrink90/anker_powerconf_ai_assistant">View on GitHub ↗</a>
+      </div>
+      <img src="../assets/powerconf.png" alt="">
+    </header>
+    <article>
+      <h2>Host your own voice assistant with the AI harness of your choice</h2>
+      <p>I wanted to change how the assistant thinks without having to reconfigure the speakerphone. In my setup, Speaches turns speech into text and Ollama generates the reply. To use a different AI harness, connect it at that step so it receives the transcript and sends back text for Speaches to read aloud.</p>
+      <h2>What runs on the Raspberry Pi?</h2>
+      <p>The Pi handles the microphone, speaker, and device buttons. A second computer on the local network handles speech recognition, language processing, and speech synthesis. That keeps the heavier work off the Pi.</p>
+      <h2>From speech to a spoken reply</h2>
+      <p>Voice activity detection identifies speech. Speaches transcribes the recording, Ollama generates a response, and Speaches converts the answer back to audio for playback through the paired device.</p>
+      <h2>Give your sidekick a voice</h2>
+      <p>Imagine your favorite character reminding you to leave for work or a familiar celebrity voice reading your morning forecast. You could use <a href="https://docs.fish.audio/features/text-to-speech">Fish Audio</a> for the final step with a voice you have permission to use. Your local assistant would send the reply text to Fish Audio’s cloud service and play the audio it gets back through the speakerphone.</p>
+      <section class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <details>
+          <summary>Do I need an Anker PowerConf?</summary>
+          <div><p>The PowerConf is the speakerphone I used. Other Bluetooth devices can work if they expose both a microphone and a speaker to Linux. Before setting up the assistant, try recording a short sentence and playing it back through the same device.</p></div>
+        </details>
+        <details>
+          <summary>Why does the speaker sound different when the microphone turns on?</summary>
+          <div><p>Bluetooth switches from high-quality music playback to a hands-free call profile so audio can travel both ways. If you can hear replies but the assistant can’t hear you, check that Linux has selected the hands-free profile and the correct input.</p></div>
+        </details>
+        <details>
+          <summary>Can I stop a long answer halfway through?</summary>
+          <div><p>On the PowerConf, tap the play button to interrupt speech playback. The Pi handles that button locally, so you can stop the reply without waiting for the language model to interpret another spoken command.</p></div>
+        </details>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -12,46 +12,26 @@ let currentActiveLink = document.querySelector(".nav_list-link.active");
 
 document.getElementById("copyright-year").textContent = new Date().getFullYear();
 
-// Modal utility functions
-const openModal = (modalId, contentId) => {
-  const modal = document.getElementById(modalId);
-  const content = document.getElementById(contentId);
-  modal.style.display = "flex";
-  content.style.display = "flex";
-};
+function setupDialog(dialog, triggers) {
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      dialog.showModal();
+      dialog.querySelector(".profile-body").scrollTop = 0;
+    });
+  });
+  dialog.querySelector(".profile-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) {
+      dialog.close();
+    }
+  });
+}
 
-const closeModal = (modalId, contentId) => {
-  const modal = document.getElementById(modalId);
-  const content = document.getElementById(contentId);
-  modal.style.display = "none";
-  content.style.display = "none";
-};
-
-// Resume listeners
-document.getElementById("resume_closeBtn").addEventListener("click", () => {
-  closeModal("resumeModal", "resume_modal_content");
-});
-document.getElementById("resumeLink").addEventListener("click", () => {
-  openModal("resumeModal", "resume_modal_content");
-});
-document.getElementById("resumeButton").addEventListener("click", () => {
-  openModal("resumeModal", "resume_modal_content");
-});
-
-const portfolio = document.getElementById("portfolioModal");
-document.getElementById("portfolioLink").addEventListener("click", () => {
-  portfolio.showModal();
-  portfolio.scrollTop = 0;
-});
-document.getElementById("portfolio_closeBtn").addEventListener("click", () => {
-  portfolio.close();
-});
-portfolio.addEventListener("click", (event) => {
-  if (event.target === portfolio) portfolio.close();
-});
-window.addEventListener("click", (event) => {
-  if (event.target.id === "resumeModal") closeModal("resumeModal", "resume_modal_content");
-});
+setupDialog(document.getElementById("resumeModal"), document.querySelectorAll("#resumeButton, #resumeLink"));
+setupDialog(document.getElementById("projectsModal"), document.querySelectorAll("#projectsLink"));
 
 document.getElementById("send_mail_btn").addEventListener("click", (event) => {
   event.preventDefault();
@@ -195,7 +175,7 @@ SERVICE_BOXES.forEach((service) => {
 
 // Handles smooth scrolling
 new SweetScroll({
-  trigger: ".nav_list-link",
+  trigger: '.nav_list-link[href^="#"]',
   easing: "easeOutQuint",
   offset: NAV_BAR.getBoundingClientRect().height - 80,
 });
