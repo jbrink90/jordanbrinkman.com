@@ -23,7 +23,10 @@
   <meta property="og:image" content="https://jordanbrinkman.com/images/jobtrackr-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/projects.css?v=3">
+  <link rel="stylesheet" href="../css/projects.css?v=8">
+  <script src="../js/page-nav.js" defer></script>
+  <script src="../js/sweet-scroll.min.js" defer></script>
+  <script src="../js/smooth-scroll.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -52,7 +55,11 @@
   </script>
 </head>
 <body>
-  <nav><a href="../index.html">← Jordan Brinkman</a><a href="./index.html">Projects</a></nav>
+  <nav id="top" aria-label="Site navigation" tabindex="-1">
+    <a class="page-back" href="./index.html">← Back</a>
+    <a class="page-name" href="../index.html">Jordan Brinkman</a>
+    <a href="./index.html">Projects</a>
+  </nav>
   <main>
     <header>
       <div>
@@ -66,8 +73,9 @@
       <img src="../images/jobtrackr-card.png" alt="">
     </header>
     <article>
-      <h2>From a posting to an application</h2>
-      <p>A LinkedIn posting is easy to bookmark. A few weeks later, it can be hard to remember which role you applied for or what the listing said. JobTrackr lets you paste the posting URL and import its details into your own application list.</p>
+      <h2>From job posting to landing the job</h2>
+      <p>By the time you get an interview, the company may have removed the LinkedIn posting, hidden it from public view, or changed the job description. Even if your bookmark still works, the responsibilities and qualifications you see today might differ from the ones you applied for.</p>
+      <p>Paste the LinkedIn URL into JobTrackr when you apply, and it saves a copy of the posting with your application. A few weeks later, you can revisit the exact wording that caught your eye, pick out examples from your experience, and jot down questions for the interview.</p>
       <h2>Finding the right record</h2>
       <p>Before an interview, filter the grid by company and pull up the job description. Markdown formatting keeps responsibilities and qualifications readable alongside the application details.</p>
       <h2>Behind the application list</h2>
@@ -90,6 +98,7 @@
 
       </section>
     </article>
+    <a class="back-to-top" href="#top">Back to top ↑</a>
   </main>
 </body>
 </html>

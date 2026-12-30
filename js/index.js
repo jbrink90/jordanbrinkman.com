@@ -169,12 +169,3 @@ SERVICE_BOXES.forEach((service) => {
     currentServiceBG = null;
   });
 });
-
-// Handles smooth scrolling
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  new SweetScroll({
-    trigger: '.nav_list-link[href^="#"]',
-    easing: "easeOutQuint",
-    offset: NAV_BAR.getBoundingClientRect().height - 80,
-  });
-}

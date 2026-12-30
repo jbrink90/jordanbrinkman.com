@@ -41,10 +41,11 @@
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="./js/tailwind-config.js"></script>
-    <link rel="stylesheet" href="./css/style.css?v=5" />
+    <link rel="stylesheet" href="./css/style.css?v=7" />
 
     <script src="./js/sweet-scroll.min.js" defer></script>
-    <script src="./js/index.js?v=5" defer></script>
+    <script src="./js/index.js?v=6" defer></script>
+    <script src="./js/smooth-scroll.js" defer></script>
     <script defer src='./js/nexus.js?v=2'></script>
 </head>
   <body class="bg-background text-white font-mono">
@@ -74,16 +75,20 @@
 
       <dialog class="profile-dialog" id="projectsModal" aria-labelledby="profile-title">
         <div class="profile-bar">
-          <a id="profile-title" href="./projects/index.html" style="color:#59ffb9">Selected projects →</a>
+          <h2 id="profile-title">Selected projects</h2>
           <button class="profile-close" id="projects_closeBtn" aria-label="Close projects" autofocus>&times;</button>
         </div>
         <div class="profile-body" tabindex="0" role="region" aria-label="Project cards">
+          <nav class="project-shortcuts" aria-label="Browse projects and writing">
+            <a href="./projects/index.html">See all projects <span aria-hidden="true">→</span></a>
+            <a href="./blog/index.html">See all blog posts <span aria-hidden="true">→</span></a>
+          </nav>
           <h3>Local AI</h3>
           <div class="profile-work">
             <a href="./blog/local-inference.html">
               <img src="./images/inference.png" loading="lazy" alt="" />
-              <span>Qwen3 Tool Calling Benchmark →</span>
-              <small>Compact JSON saved 68.2% of prompt tokens. See why ten replies failed strict checks.</small>
+              <span>Can I cut prompt tokens by 70% without breaking AI tool calls? →</span>
+              <small>I tested Qwen3 with 19 tools and 24 prompts. Compact JSON saved 68.2% of input tokens, but one missing field caused all 10 strict failures.</small>
               <em>Python</em>
             </a>
             <a href="./projects/powerconf.html">
@@ -206,38 +211,36 @@
 
       <section id="services" class="section container flex flex-col items-center pb-28 xl:mb-52 sm:max-w-[540px] md:max-w-[760px] lg:max-w-[960px] xl:max-w-[1140px] 2xl:max-w-[1320px]">
         <h2 class="section_title font-extrabold text-[5rem] lg:text-[8rem] relative">Services</h2>
-        <div class="service-cards flex flex-col items-center md:flex-row md:flex-wrap md:justify-evenly w-full mt-40">
-          <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
-            <span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
-              <img src="./images/developing.svg" loading="lazy" alt="Development" class="w-full pointer-events-none" />
-            </span>
-            <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">Development</h3>
-            <p class="service-card_msg font-semibold text-[1.4rem] leading-[1.6]">
-              Custom software development services tailored to your specific
-              needs.
-            </p>
-            <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span>
+        <div class="services-grid">
+          <article>
+            <h3>Development</h3>
+            <p>If your team keeps copying the same information between spreadsheets, I can build a web app that lets everyone work from one record.</p>
+            <ul>
+              <li>Customer portals for quotes and orders</li>
+              <li>Dashboards connected to your existing software</li>
+              <li>Installable web apps that work offline</li>
+            </ul>
+            <a href="./projects/jobtrackr.html">Explore JobTrackr →</a>
           </article>
-          <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
-            <span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
-              <img src="./images/support.svg" loading="lazy" alt="Consulting" class="w-full pointer-events-none" />
-            </span>
-            <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">Consulting</h3>
-            <p class="service-card_msg font-semibold text-[1.4rem] leading-[1.6]">
-              20 years of IT experience on your side.
-            </p>
-            <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span>
+          <article>
+            <h3>Consulting</h3>
+            <p>I draw on 20 years in IT to help you decide what to keep, what to fix, and where a new tool would be worth the investment.</p>
+            <ul>
+              <li>Find what’s slowing down an existing app</li>
+              <li>Compare hosting options and running costs</li>
+              <li>Test local AI on hardware you already own</li>
+            </ul>
+            <a href="./blog/local-inference.html">Read my AI benchmark →</a>
           </article>
-          <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
-            <span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
-              <img src="./images/design.svg" loading="lazy" alt="E-Commerce" class="w-full pointer-events-none" />
-            </span>
-            <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">E-Commerce</h3>
-            <p class="service-card_msg font-semibold text-[1.4rem] leading-[1.6]">
-              With experience in WooCommerce, your online shop is just a click
-              away.
-            </p>
-            <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span>
+          <article>
+            <h3>E-Commerce</h3>
+            <p>I build WooCommerce stores around how you sell. We’ll map out how shoppers find a product and how you handle the order once it comes in.</p>
+            <ul>
+              <li>Product categories and variations</li>
+              <li>Payment and shipping setup</li>
+              <li>Hands-on help managing prices and stock</li>
+            </ul>
+            <a href="./projects/realmart.html">Explore the shop project →</a>
           </article>
         </div>
       </section>

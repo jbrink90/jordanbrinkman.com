@@ -23,7 +23,10 @@
   <meta property="og:image" content="https://jordanbrinkman.com/images/powerconf.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/projects.css?v=3">
+  <link rel="stylesheet" href="../css/projects.css?v=8">
+  <script src="../js/page-nav.js" defer></script>
+  <script src="../js/sweet-scroll.min.js" defer></script>
+  <script src="../js/smooth-scroll.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -52,7 +55,11 @@
   </script>
 </head>
 <body>
-  <nav><a href="../index.html">← Jordan Brinkman</a><a href="./index.html">Projects</a></nav>
+  <nav id="top" aria-label="Site navigation" tabindex="-1">
+    <a class="page-back" href="./index.html">← Back</a>
+    <a class="page-name" href="../index.html">Jordan Brinkman</a>
+    <a href="./index.html">Projects</a>
+  </nav>
   <main>
     <header>
       <div>
@@ -88,6 +95,7 @@
         </details>
       </section>
     </article>
+    <a class="back-to-top" href="#top">Back to top ↑</a>
   </main>
 </body>
 </html>
