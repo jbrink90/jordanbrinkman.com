@@ -84,6 +84,7 @@
     },
     {
       "@type": "Dataset",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
       "@id": "https://jordanbrinkman.com/blog/local-inference.html#data",
       "url": "https://jordanbrinkman.com/blog/local-inference.html#data",
       "name": "Qwen3 native tool calls vs. compact JSON: 120 paired trials",
@@ -166,6 +167,7 @@
         <summary>Benchmark files and citation</summary>
         <div id="evidence">
           <p><a href="./qwen3-tool-calling.csv">Paired trials (CSV)</a> · <a href="https://raw.githubusercontent.com/jbrink90/local-inference-evaluation/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1/evidence/tool_contract/results.jsonl">Model replies (JSONL)</a> · <a href="https://github.com/jbrink90/local-inference-evaluation/tree/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1">Test setup</a> · <a href="https://github.com/jbrink90/local-inference-evaluation/blob/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1/evidence/tool_contract/summary.md">Scoring summary</a></p>
+          <p>The paired benchmark CSV is &copy; Jordan Brinkman and licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. <a href="./qwen3-tool-calling.LICENSE.txt">Attribution details (TXT)</a></p>
           <p>Each CSV row pairs the same prompt and repetition across both formats. I calculated token savings as <code>100 × (native − compact) / native</code>. A 1 marks a pass and a 0 marks a failure.</p>
           <div id="citation"><p>Jordan Brinkman. <cite>Can I cut prompt tokens by 70% without breaking AI tool calls?</cite> <a href="https://jordanbrinkman.com/blog/local-inference.html">https://jordanbrinkman.com/blog/local-inference.html</a>. <a href="https://github.com/jbrink90/local-inference-evaluation/tree/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1">Benchmark revision <code>1de61a0</code></a>.</p></div>
         </div>

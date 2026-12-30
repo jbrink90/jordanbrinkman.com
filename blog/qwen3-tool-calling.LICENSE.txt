@@ -1,0 +1,18 @@
+Benchmark data license
+
+Qwen3 native tool calls vs. compact JSON: 120 paired trials
+Copyright © Jordan Brinkman
+
+The paired benchmark data in qwen3-tool-calling.csv is licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+This license applies to the CSV only. The article, software, and raw
+model responses are outside its scope.
+
+Suggested attribution:
+Jordan Brinkman, "Qwen3 native tool calls vs. compact JSON: 120 paired trials"
+https://jordanbrinkman.com/blog/local-inference.html#data
+Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+If you modify the data, indicate what you changed.
