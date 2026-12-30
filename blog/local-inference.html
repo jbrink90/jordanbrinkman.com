@@ -1,13 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" sizes="128x128" href="../images/jbicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#111111">
   <script async src="https://www.googletagmanager.com/gtm.js?id=G-QRBFL1Y3JJ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Tool Calling Benchmark: Native vs. Compact JSON | Jordan Brinkman</title>
   <meta name="description" content="Compact JSON saved a median of 68.25% of prompt tokens in 120 paired Qwen3 trials. All 10 strict failures came from one custom tool. See the raw replies.">
@@ -17,13 +21,13 @@
   <meta property="og:url" content="https://jordanbrinkman.com/blog/local-inference.html">
   <meta property="og:title" content="Can I cut prompt tokens by 70% without breaking AI tool calls?">
   <meta property="og:description" content="Compact JSON saved a median of 68.25% of prompt tokens in 120 paired Qwen3 trials. All 10 strict failures came from one custom tool. See the raw replies.">
-  <meta property="og:image" content="https://jordanbrinkman.com/assets/tool-calling-benchmark.png">
+  <meta property="og:image" content="https://jordanbrinkman.com/images/tool-calling-benchmark.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Native tool definitions used 192,315 prompt tokens. Compact JSON used 61,155 across the same 120 requests.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../projects/projects.css?v=4">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/projects.css?v=4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,7 +62,7 @@
       "mainEntityOfPage": "https://jordanbrinkman.com/blog/local-inference.html",
       "url": "https://jordanbrinkman.com/blog/local-inference.html",
       "image": [
-        "https://jordanbrinkman.com/assets/tool-calling-benchmark.png"
+        "https://jordanbrinkman.com/images/tool-calling-benchmark.png"
       ],
       "inLanguage": "en",
       "author": {
@@ -77,16 +81,16 @@
   </script>
 </head>
 <body class="benchmark">
-  <nav><a href="../">← Jordan Brinkman</a><a href="./index.html">Blog</a></nav>
+  <nav><a href="../index.html">← Jordan Brinkman</a><a href="./index.html">Blog</a></nav>
   <main>
     <header>
       <div>
-        <em>Local AI benchmark · By <a href="../">Jordan Brinkman</a></em>
+        <em>Local AI benchmark · By <a href="../index.html">Jordan Brinkman</a></em>
         <h1>Can I cut prompt tokens by 70% without breaking AI tool calls?</h1>
         <p>My app sent a manual for 19 tools with every question. I replaced it with a short directory and asked Qwen3 to reply in JSON. The model picked the right action every time. One missing field accounted for all ten rejected replies.</p>
         <a href="#results">See the results ↓</a> · <a href="#evidence">Check the data ↓</a>
       </div>
-      <img src="../assets/inference.png" alt="" fetchpriority="high">
+      <img src="../images/inference.png" alt="" fetchpriority="high">
     </header>
     <article>
       <h2 id="results">How much prompt space did compact JSON save?</h2>

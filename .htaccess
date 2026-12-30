@@ -11,6 +11,17 @@
 # Disable directory browsing
 Options -Indexes
 
+# Preserve links to files published before the asset reorganization.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^favicon\.ico$ /images/jbicon.png [R=301,L]
+    RewriteRule ^assets/([^/]+\.(?:png|svg|jpe?g))$ /images/$1 [R=301,L]
+    RewriteRule ^((?:icon512_(?:rounded|maskable)|jbicon)\.png)$ /images/$1 [R=301,L]
+    RewriteRule ^(index|nexus|sweet-scroll\.min)\.js$ /js/$1.js [R=301,L]
+    RewriteRule ^(?:projects/)?(style|fonts|projects)\.css$ /css/$1.css [R=301,L]
+</IfModule>
+
+
 # Block access to Git directories and their contents
 <IfModule mod_rewrite.c>
     RewriteEngine On

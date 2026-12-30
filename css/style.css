@@ -581,3 +581,15 @@ html:has(.profile-dialog[open]) { overflow: hidden; }
     clip: rect(87px, 9999px, 63px, 0);
   }
 }
+
+:focus-visible {
+  outline: 2px solid #59ffb9;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

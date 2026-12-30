@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" sizes="128x128" href="./images/jbicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#111111">
   <script async src="https://www.googletagmanager.com/gtm.js?id=G-QRBFL1Y3JJ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -11,16 +16,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="msvalidate.01" content="CF1CAF93A6688165A31D12436CDECB9B" />
     <title>Jordan Brinkman – Software Engineer in Bloomington, Indiana</title>
-    <meta name="description" content="I’m Jordan Brinkman, a software engineer in Bloomington, Indiana. Explore my web apps, local AI benchmarks, and tools for monitoring Ollama.">
+    <meta name="description" content="I’m Jordan Brinkman, a software engineer in Bloomington, Indiana. Explore my custom web apps, online stores, and local AI tools.">
     <link rel="canonical" href="https://jordanbrinkman.com/">
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://jordanbrinkman.com/">
     <meta property="og:title" content="Jordan Brinkman – Software Engineer in Bloomington, Indiana">
-    <meta property="og:description" content="I’m Jordan Brinkman, a software engineer in Bloomington, Indiana. Explore my web apps, local AI benchmarks, and tools for monitoring Ollama.">
-    <meta property="og:image" content="https://jordanbrinkman.com/assets/inference.png">
+    <meta property="og:description" content="I’m Jordan Brinkman, a software engineer in Bloomington, Indiana. Explore my custom web apps, online stores, and local AI tools.">
+    <meta property="og:image" content="https://jordanbrinkman.com/images/inference.png">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
       {
@@ -36,40 +40,12 @@
       }
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-                background: '#111111',
-                accent: '#00ff94',
-                accentLight: '#59ffb9',
-                accentCyan: '#64fcd9',
-                accentPale: '#93ffd0',
-                greenDark: '#00372b',
-            },
-            fontFamily: {
-                mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', '"Liberation Mono"', '"Courier New"', 'monospace'],
-            },
-            spacing: {
-                '128': '32rem',
-            },
-            screens: {
-                'sm': '36em',   // 576px
-                'md': '48em',   // 768px
-                'lg': '62em',   // 992px
-                'xl': '75em',   // 1200px
-                '2xl': '87.5em', // 1400px
-            }
-          }
-        }
-      }
-    </script>
-    <link rel="stylesheet" href="./style.css?v=5" />
-    <link rel="manifest" href="manifest.json" />
-    <script src="./sweet-scroll.min.js" defer></script>
-    <script src="./index.js?v=5" defer></script>
-    <script defer src='./nexus.js?v=2'></script>
+    <script src="./js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="./css/style.css?v=5" />
+
+    <script src="./js/sweet-scroll.min.js" defer></script>
+    <script src="./js/index.js?v=5" defer></script>
+    <script defer src='./js/nexus.js?v=2'></script>
 </head>
   <body class="bg-background text-white font-mono">
     <main>
@@ -105,19 +81,19 @@
           <h3>Local AI</h3>
           <div class="profile-work">
             <a href="./blog/local-inference.html">
-              <img src="./assets/inference.png" loading="lazy" alt="" />
+              <img src="./images/inference.png" loading="lazy" alt="" />
               <span>AI Tool Calling Benchmark →</span>
               <small>Compact JSON saved 68.2% of prompt tokens. See why ten replies failed strict checks.</small>
               <em>Python</em>
             </a>
             <a href="./projects/powerconf.html">
-              <img src="./assets/powerconf.png" loading="lazy" alt="" />
+              <img src="./images/powerconf.png" loading="lazy" alt="" />
               <span>PowerConf Voice Assistant →</span>
               <small>Talk to a local AI assistant through a Bluetooth speakerphone and interrupt it mid-reply.</small>
               <em>Python · Raspberry Pi</em>
             </a>
             <a href="./projects/ollama-monitor.html">
-              <img src="./assets/ollamamonitor.png" loading="lazy" alt="" />
+              <img src="./images/ollamamonitor.png" loading="lazy" alt="" />
               <span>Ollama Monitor →</span>
               <small>Check loaded Ollama models, VRAM usage, and unload times from a desktop widget or browser.</small>
               <em>Tauri · Next.js</em>
@@ -126,19 +102,19 @@
           <h3>System tools</h3>
           <div class="profile-work">
             <a href="https://github.com/jbrink90/SelfHealingWindows" target="_blank" rel="noopener">
-              <img src="./assets/selfhealing.png" loading="lazy" alt="" />
+              <img src="./images/selfhealing.png" loading="lazy" alt="" />
               <span>SelfHealingWindows ↗</span>
               <small>Track CPU, memory, disk and GPU usage and let an AI agent decide when to stop a process.</small>
               <em>Node.js</em>
             </a>
             <a href="https://github.com/jbrink90/steamdeck_superdimmer" target="_blank" rel="noopener">
-              <img src="./assets/superdimmer.png" loading="lazy" alt="" />
+              <img src="./images/superdimmer.png" loading="lazy" alt="" />
               <span>Steam Deck Superdimmer ↗</span>
               <small>Dim the Steam Deck screen below the minimum setting on its brightness slider.</small>
               <em>Python</em>
             </a>
             <a href="https://github.com/jbrink90/SysInfoAPI" target="_blank" rel="noopener">
-              <img src="./assets/sysinfo.png" loading="lazy" alt="" />
+              <img src="./images/sysinfo.png" loading="lazy" alt="" />
               <span>System Info API ↗</span>
               <small>Inspect hardware and installed software through a web interface backed by an API.</small>
               <em>React · Node.js</em>
@@ -147,19 +123,19 @@
           <h3>Web apps & ride wait times</h3>
           <div class="profile-work">
             <a href="./projects/realmart.html">
-              <img src="./assets/realm_website.png" loading="lazy" alt="" />
+              <img src="./images/realm_website.png" loading="lazy" alt="" />
               <span>Enter the REALM Art →</span>
               <small>An online shop with over 60 products featuring the work of Jody and Blanca Flowers, including original paintings, prints, handmade clay jewelry, and apparel.</small>
               <em>PHP · WordPress · WooCommerce</em>
             </a>
             <a href="./projects/jobtrackr.html">
-              <img src="./assets/jobtrackr-card.png" loading="lazy" alt="" />
+              <img src="./images/jobtrackr-card.png" loading="lazy" alt="" />
               <span>JobTrackr →</span>
               <small>Track job applications in one place, import details from LinkedIn, and sort and filter your applications.</small>
               <em>React · TypeScript · Express · Supabase Postgres</em>
             </a>
             <a href="https://github.com/jbrink90/UniversalWaitTimes" target="_blank" rel="noopener">
-              <img src="./assets/pebble.png" loading="lazy" alt="" />
+              <img src="./images/pebble.png" loading="lazy" alt="" />
               <span>Universal on Pebble ↗</span>
               <small>Check Universal Studios Florida ride waits from a Pebble watch.</small>
               <em>JavaScript · Pebble</em>
@@ -168,7 +144,7 @@
           <h3>Other Work</h3>
           <div class="profile-work">
             <a href="https://www.nexusmods.com/profile/jbrink90/mods" target="_blank" rel="noopener" data-nexus>
-              <img src="./assets/nexus-mods.jpg" alt="" loading="lazy" />
+              <img src="./images/nexus-mods.jpg" alt="" loading="lazy" />
               <span>Nexus Mods ↗</span>
               <small>Mods that add new ways to play and get more out of your favorite games.</small>
               <em><span data-downloads>874</span> downloads</em>
@@ -217,12 +193,12 @@
               <span class="header_title-2" data-role="BRINKMAN">Brinkman</span>
             </h1>
             <p class="header_msg font-light text-[1.6rem] mt-6 leading-[1.8]">
-              I’m a software engineer in Bloomington, Indiana. I build web apps and tools for running AI locally.
+              I’m a software engineer in Bloomington, Indiana. I build custom web apps, from the servers behind them to the screens people use every day.
             </p>
             <button type="button" aria-haspopup="dialog" class="header_resume inline-flex rounded-lg no-underline bg-[#37ae7c] py-3 px-4 font-bold text-white mt-20 relative" id="resumeButton">Resume</button>
           </div>
           <div class="header_right absolute right-0 -z-10 opacity-30 hidden sm:block lg:w-[500px] lg:top-9">
-            <img src="./assets/header.svg" alt="" class="w-full" />
+            <img src="./images/header.svg" alt="" class="w-full" />
           </div>
         </section>
         <span class="header_bg absolute bottom-0 left-0 w-full h-[350px] bg-gradient-to-t from-background to-transparent -z-10"></span>
@@ -233,7 +209,7 @@
         <div class="service-cards flex flex-col items-center md:flex-row md:flex-wrap md:justify-evenly w-full mt-40">
           <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
             <span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
-              <img src="./assets/developing.svg" loading="lazy" alt="Development" class="w-full pointer-events-none" />
+              <img src="./images/developing.svg" loading="lazy" alt="Development" class="w-full pointer-events-none" />
             </span>
             <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">Development</h3>
             <p class="service-card_msg font-semibold text-[1.4rem] leading-[1.6]">
@@ -244,7 +220,7 @@
           </article>
           <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
             <span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
-              <img src="./assets/support.svg" loading="lazy" alt="Consulting" class="w-full pointer-events-none" />
+              <img src="./images/support.svg" loading="lazy" alt="Consulting" class="w-full pointer-events-none" />
             </span>
             <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">Consulting</h3>
             <p class="service-card_msg font-semibold text-[1.4rem] leading-[1.6]">
@@ -254,7 +230,7 @@
           </article>
           <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
             <span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
-              <img src="./assets/design.svg" loading="lazy" alt="E-Commerce" class="w-full pointer-events-none" />
+              <img src="./images/design.svg" loading="lazy" alt="E-Commerce" class="w-full pointer-events-none" />
             </span>
             <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">E-Commerce</h3>
             <p class="service-card_msg font-semibold text-[1.4rem] leading-[1.6]">
@@ -273,7 +249,7 @@
           <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
             <button type="button" aria-haspopup="dialog" id="resumeLink" class="no-underline"
               ><span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
-                <img src="./assets/developing.svg" loading="lazy" alt="Resume" class="w-full pointer-events-none" />
+                <img src="./images/developing.svg" loading="lazy" alt="Resume" class="w-full pointer-events-none" />
               </span>
               <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">Resume</h3>
               <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span
@@ -282,7 +258,7 @@
           <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
             <button type="button" aria-haspopup="dialog" id="projectsLink" class="no-underline"
               ><span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
-                <img src="./assets/developing.svg" loading="lazy" alt="Projects" class="w-full pointer-events-none" />
+                <img src="./images/developing.svg" loading="lazy" alt="Projects" class="w-full pointer-events-none" />
               </span>
               <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">Projects</h3>
               <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span
@@ -292,7 +268,7 @@
           <article class="service-card_box mb-28 md:w-[28%] md:max-w-[350px] border-2 border-greenDark p-6 rounded-[15px] relative overflow-hidden">
             <a href="https://github.com/jbrink90" target="_blank" class="no-underline"
               ><span class="service-card_illustration flex w-[250px] md:w-full md:max-w-[150px] md:h-[150px]">
-                <img src="./assets/design.svg" loading="lazy" alt="GitHub" class="w-full pointer-events-none" />
+                <img src="./images/design.svg" loading="lazy" alt="GitHub" class="w-full pointer-events-none" />
               </span>
               <h3 class="service-card_title font-extrabold text-[2rem] text-accent mt-8">GitHub</h3>
               <span class="service-card_bg absolute w-[100px] h-[100px] rounded-full bg-accent top-0 left-0 -z-10 blur-[30px] -translate-x-1/2 -translate-y-1/2"></span
@@ -323,7 +299,7 @@
             </button>
           </form>
           <span class="contact_illustration hidden lg:flex lg:w-[60%] lg:max-w-[450px] lg:ml-auto relative">
-            <img src="./assets/connect.svg" loading="lazy" alt="" class="pointer-events-none w-full" />
+            <img src="./images/connect.svg" loading="lazy" alt="" class="pointer-events-none w-full" />
           </span>
         </div>
       </section>

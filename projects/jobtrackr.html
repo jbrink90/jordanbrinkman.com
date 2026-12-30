@@ -1,13 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" sizes="128x128" href="../images/jbicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#111111">
   <script async src="https://www.googletagmanager.com/gtm.js?id=G-QRBFL1Y3JJ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JobTrackr – Job Application Tracker with LinkedIn Import | Jordan Brinkman</title>
   <meta name="description" content="Import a LinkedIn job posting, save the description, and filter applications by company. See how JobTrackr uses React, TypeScript, and Supabase Postgres.">
@@ -16,10 +20,10 @@
   <meta property="og:url" content="https://jordanbrinkman.com/projects/jobtrackr.html">
   <meta property="og:title" content="JobTrackr – Job Application Tracker with LinkedIn Import | Jordan Brinkman">
   <meta property="og:description" content="Import a LinkedIn job posting, save the description, and filter applications by company. See how JobTrackr uses React, TypeScript, and Supabase Postgres.">
-  <meta property="og:image" content="https://jordanbrinkman.com/assets/jobtrackr-card.png">
+  <meta property="og:image" content="https://jordanbrinkman.com/images/jobtrackr-card.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=3">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/projects.css?v=3">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -48,16 +52,18 @@
   </script>
 </head>
 <body>
-  <nav><a href="../">← Jordan Brinkman</a><a href="./index.html">Projects</a></nav>
+  <nav><a href="../index.html">← Jordan Brinkman</a><a href="./index.html">Projects</a></nav>
   <main>
     <header>
       <div>
         <em>React · TypeScript · Express · Supabase Postgres</em>
         <h1>JobTrackr</h1>
         <p>JobTrackr is a job application tracker that imports LinkedIn postings and keeps the job description handy for interview prep.</p>
+        <a href="https://job-tracker-node-react-frontend.vercel.app/">Launch JobTrackr ↗</a>
+        <span aria-hidden="true"> · </span>
         <a href="https://github.com/jbrink90/job_tracker_node_react">View on GitHub ↗</a>
       </div>
-      <img src="../assets/jobtrackr-card.png" alt="">
+      <img src="../images/jobtrackr-card.png" alt="">
     </header>
     <article>
       <h2>From a posting to an application</h2>

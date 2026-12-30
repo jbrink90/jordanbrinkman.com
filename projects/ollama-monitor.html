@@ -1,13 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" sizes="128x128" href="../images/jbicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#111111">
   <script async src="https://www.googletagmanager.com/gtm.js?id=G-QRBFL1Y3JJ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ollama Monitor – Track Loaded Models and VRAM Usage | Jordan Brinkman</title>
   <meta name="description" content="See which Ollama models are loaded, how much GPU memory each uses, and when they’ll unload. Follow along in a browser or an always-on-top desktop widget.">
@@ -16,10 +20,10 @@
   <meta property="og:url" content="https://jordanbrinkman.com/projects/ollama-monitor.html">
   <meta property="og:title" content="Ollama Monitor – Track Loaded Models and VRAM Usage | Jordan Brinkman">
   <meta property="og:description" content="See which Ollama models are loaded, how much GPU memory each uses, and when they’ll unload. Follow along in a browser or an always-on-top desktop widget.">
-  <meta property="og:image" content="https://jordanbrinkman.com/assets/ollamamonitor.png">
+  <meta property="og:image" content="https://jordanbrinkman.com/images/ollamamonitor.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="projects.css?v=3">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/projects.css?v=3">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -48,7 +52,7 @@
   </script>
 </head>
 <body>
-  <nav><a href="../">← Jordan Brinkman</a><a href="./index.html">Projects</a></nav>
+  <nav><a href="../index.html">← Jordan Brinkman</a><a href="./index.html">Projects</a></nav>
   <main>
     <header>
       <div>
@@ -57,7 +61,7 @@
         <p>See how much VRAM each loaded Ollama model occupies and when it will unload, right from your desktop or browser.</p>
         <a href="https://github.com/jbrink90/ollama-monitor">View on GitHub ↗</a>
       </div>
-      <img src="../assets/ollamamonitor.png" alt="">
+      <img src="../images/ollamamonitor.png" alt="">
     </header>
     <article>
       <h2>Which models are still in memory?</h2>
