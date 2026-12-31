@@ -1,0 +1,77 @@
+#voices { margin: 3rem 0 4rem; }
+#voices h2 { margin: 0; font-size: clamp(1.55rem, 3.4vw, 2.35rem); }
+#voices p { margin: .65rem 0 1.5rem; }
+.voice-prompt {
+  margin: 1.5rem 0;
+  padding-left: clamp(12px, 2vw, 22px);
+  border-left: 3px solid #59ffb9;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.voice-prompt span { color: #59ffb9; }
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+  gap: 12px;
+}
+.voice-sample {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #28513f;
+  border-radius: 14px;
+  background: #142921;
+}
+.voice-name { font-weight: bold; }
+.voice-duration { float: right; color: #a8d8c3; font-size: .88rem; }
+.voice-sample audio { width: 100%; display: block; }
+.voice-sample audio[hidden], .voice-error:empty { display: none; }
+.voice-sample.enhanced {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 14px;
+  padding-block: 12px;
+}
+.voice-sample:has(button:hover), .voice-sample:focus-within { border-color: #59ffb9; }
+.voice-sample.playing { background: #173c2d; border-color: #59ffb9; }
+.voice-sample button {
+  grid-area: 1 / 1 / 3 / 2;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #59ffb9;
+  color: #0a1512;
+  cursor: pointer;
+}
+.voice-sample button::before {
+  content: "";
+  border: solid transparent;
+  border-width: 8px 0 8px 13px;
+  border-left-color: currentColor;
+  margin-left: 3px;
+}
+.voice-sample.playing button::before {
+  width: 12px;
+  height: 16px;
+  margin: 0;
+  border: solid currentColor;
+  border-width: 0 4px;
+  box-sizing: border-box;
+}
+.voice-wave { grid-column: 2 / -1; height: 36px; position: relative; }
+.voice-wave canvas { display: block; width: 100%; height: 100%; }
+.voice-wave input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.voice-wave:focus-within { outline: 2px solid #59ffb9; outline-offset: 2px; }
+.voice-wave input:disabled { cursor: default; }
