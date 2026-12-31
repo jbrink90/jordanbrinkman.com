@@ -13,13 +13,13 @@
     gtag('js', new Date());
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Qwen3 Tool Calling Benchmark: 68.2% Fewer Prompt Tokens | Jordan Brinkman</title>
+  <title>Can I cut prompt tokens by 70% without breaking AI tool calls?</title>
   <meta name="description" content="I tested Qwen3 with 19 tools. It chose the right action in all 120 compact trials, but my parser rejected 10 replies. All ten lacked the same JSON field.">
   <link rel="canonical" href="https://jordanbrinkman.com/blog/local-inference.html">
   <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jordanbrinkman.com/blog/local-inference.html">
-  <meta property="og:title" content="Qwen3 Tool Calling Benchmark: 68.2% Fewer Prompt Tokens">
+  <meta property="og:title" content="Can I cut prompt tokens by 70% without breaking AI tool calls?">
   <meta property="og:description" content="I tested Qwen3 with 19 tools. It chose the right action in all 120 compact trials, but my parser rejected 10 replies. All ten lacked the same JSON field.">
   <meta property="og:image" content="https://jordanbrinkman.com/images/tool-calling-benchmark.png">
   <meta property="og:image:width" content="1200">
@@ -53,14 +53,14 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Qwen3 Tool Calling Benchmark",
+          "name": "AI Tool Calling Benchmark",
           "item": "https://jordanbrinkman.com/blog/local-inference.html"
         }
       ]
     },
     {
       "@type": "TechArticle",
-      "headline": "Qwen3 Tool Calling Benchmark: 68.2% Fewer Prompt Tokens",
+      "headline": "Can I cut prompt tokens by 70% without breaking AI tool calls?",
       "description": "I tested Qwen3 with 19 tools. It chose the right action in all 120 compact trials, but my parser rejected 10 replies. All ten lacked the same JSON field.",
       "mainEntityOfPage": "https://jordanbrinkman.com/blog/local-inference.html",
       "url": "https://jordanbrinkman.com/blog/local-inference.html",
@@ -120,7 +120,7 @@
     <header>
       <div>
         <em>Local AI benchmark · By <a href="../index.html">Jordan Brinkman</a></em>
-        <h1>Qwen3 Tool Calling Benchmark: 68.2% Fewer Prompt Tokens</h1>
+        <h1>Can I cut prompt tokens by 70% without breaking AI tool calls?</h1>
         <p>I tested Qwen3 with 19 tools across 120 paired trials. Switching to a shorter tool list and compact JSON cut total prompt tokens by <strong>68.2%</strong>. Qwen3 chose the right action every time. My parser still rejected 10 compact replies because each left out the same field.</p>
         <a href="#results">See the results ↓</a> · <a href="#method">How I tested it ↓</a>
       </div>
@@ -169,7 +169,7 @@
           <p><a href="./qwen3-tool-calling.csv">Paired trials (CSV)</a> · <a href="https://raw.githubusercontent.com/jbrink90/local-inference-evaluation/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1/evidence/tool_contract/results.jsonl">Model replies (JSONL)</a> · <a href="https://github.com/jbrink90/local-inference-evaluation/tree/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1">Test setup</a> · <a href="https://github.com/jbrink90/local-inference-evaluation/blob/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1/evidence/tool_contract/summary.md">Scoring summary</a></p>
           <p>The paired benchmark CSV is &copy; Jordan Brinkman and licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. <a href="./qwen3-tool-calling.LICENSE.txt">Attribution details (TXT)</a></p>
           <p>Each CSV row pairs the same prompt and repetition across both formats. I calculated token savings as <code>100 × (native − compact) / native</code>. A 1 marks a pass and a 0 marks a failure.</p>
-          <div id="citation"><p>Jordan Brinkman. <cite>Qwen3 Tool Calling Benchmark: 68.2% Fewer Prompt Tokens</cite> <a href="https://jordanbrinkman.com/blog/local-inference.html">https://jordanbrinkman.com/blog/local-inference.html</a>. <a href="https://github.com/jbrink90/local-inference-evaluation/tree/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1">Benchmark revision <code>1de61a0</code></a>.</p></div>
+          <div id="citation"><p>Jordan Brinkman. <cite>Can I cut prompt tokens by 70% without breaking AI tool calls?</cite> <a href="https://jordanbrinkman.com/blog/local-inference.html">https://jordanbrinkman.com/blog/local-inference.html</a>. <a href="https://github.com/jbrink90/local-inference-evaluation/tree/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1">Benchmark revision <code>1de61a0</code></a>.</p></div>
         </div>
       </details>
 
