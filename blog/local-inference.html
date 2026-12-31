@@ -14,13 +14,13 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Qwen3 Tool Calling Benchmark: 68.2% Fewer Prompt Tokens | Jordan Brinkman</title>
-  <meta name="description" content="I tested Qwen3 with 19 tools and 24 prompts. Compact JSON saved 68.2% of input tokens, but one missing field caused all 10 strict failures.">
+  <meta name="description" content="I tested Qwen3 with 19 tools. It chose the right action in all 120 compact trials, but my parser rejected 10 replies. All ten lacked the same JSON field.">
   <link rel="canonical" href="https://jordanbrinkman.com/blog/local-inference.html">
   <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jordanbrinkman.com/blog/local-inference.html">
-  <meta property="og:title" content="Can I cut prompt tokens by 70% without breaking AI tool calls?">
-  <meta property="og:description" content="I tested Qwen3 with 19 tools and 24 prompts. Compact JSON saved 68.2% of input tokens, but one missing field caused all 10 strict failures.">
+  <meta property="og:title" content="Qwen3 Tool Calling Benchmark: 68.2% Fewer Prompt Tokens">
+  <meta property="og:description" content="I tested Qwen3 with 19 tools. It chose the right action in all 120 compact trials, but my parser rejected 10 replies. All ten lacked the same JSON field.">
   <meta property="og:image" content="https://jordanbrinkman.com/images/tool-calling-benchmark.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -53,15 +53,15 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "AI Tool Calling Benchmark",
+          "name": "Qwen3 Tool Calling Benchmark",
           "item": "https://jordanbrinkman.com/blog/local-inference.html"
         }
       ]
     },
     {
       "@type": "TechArticle",
-      "headline": "Can I cut prompt tokens by 70% without breaking AI tool calls?",
-      "description": "I tested Qwen3 with 19 tools and 24 prompts. Compact JSON saved 68.2% of input tokens, but one missing field caused all 10 strict failures.",
+      "headline": "Qwen3 Tool Calling Benchmark: 68.2% Fewer Prompt Tokens",
+      "description": "I tested Qwen3 with 19 tools. It chose the right action in all 120 compact trials, but my parser rejected 10 replies. All ten lacked the same JSON field.",
       "mainEntityOfPage": "https://jordanbrinkman.com/blog/local-inference.html",
       "url": "https://jordanbrinkman.com/blog/local-inference.html",
       "image": [
@@ -120,8 +120,8 @@
     <header>
       <div>
         <em>Local AI benchmark · By <a href="../index.html">Jordan Brinkman</a></em>
-        <h1>Can I cut prompt tokens by 70% without breaking AI tool calls?</h1>
-        <p>In my Qwen3 benchmark, replacing 19 full tool definitions with a short list and asking for compact JSON cut total prompt tokens by <strong>68.2%</strong>. The model picked the right action in every trial, but my strict parser rejected 10 of 120 compact replies. All ten were missing the same field.</p>
+        <h1>Qwen3 Tool Calling Benchmark: 68.2% Fewer Prompt Tokens</h1>
+        <p>I tested Qwen3 with 19 tools across 120 paired trials. Switching to a shorter tool list and compact JSON cut total prompt tokens by <strong>68.2%</strong>. Qwen3 chose the right action every time. My parser still rejected 10 compact replies because each left out the same field.</p>
         <a href="#results">See the results ↓</a> · <a href="#method">How I tested it ↓</a>
       </div>
       <img src="../images/inference.png" alt="" fetchpriority="high">
@@ -164,16 +164,16 @@
       <p>Before making compression the default, I’d repeat the test with more models and real application prompts, keeping the reply format fixed. The result I’d look for is simple: fewer tokens going in and just as many usable tool calls coming back.</p>
 
       <details id="data">
-        <summary>Benchmark files and citation</summary>
-        <div id="evidence">
+        <summary><span data-nosnippet>Benchmark files and citation</span></summary>
+        <div id="evidence" data-nosnippet>
           <p><a href="./qwen3-tool-calling.csv">Paired trials (CSV)</a> · <a href="https://raw.githubusercontent.com/jbrink90/local-inference-evaluation/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1/evidence/tool_contract/results.jsonl">Model replies (JSONL)</a> · <a href="https://github.com/jbrink90/local-inference-evaluation/tree/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1">Test setup</a> · <a href="https://github.com/jbrink90/local-inference-evaluation/blob/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1/evidence/tool_contract/summary.md">Scoring summary</a></p>
           <p>The paired benchmark CSV is &copy; Jordan Brinkman and licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. <a href="./qwen3-tool-calling.LICENSE.txt">Attribution details (TXT)</a></p>
           <p>Each CSV row pairs the same prompt and repetition across both formats. I calculated token savings as <code>100 × (native − compact) / native</code>. A 1 marks a pass and a 0 marks a failure.</p>
-          <div id="citation"><p>Jordan Brinkman. <cite>Can I cut prompt tokens by 70% without breaking AI tool calls?</cite> <a href="https://jordanbrinkman.com/blog/local-inference.html">https://jordanbrinkman.com/blog/local-inference.html</a>. <a href="https://github.com/jbrink90/local-inference-evaluation/tree/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1">Benchmark revision <code>1de61a0</code></a>.</p></div>
+          <div id="citation"><p>Jordan Brinkman. <cite>Qwen3 Tool Calling Benchmark: 68.2% Fewer Prompt Tokens</cite> <a href="https://jordanbrinkman.com/blog/local-inference.html">https://jordanbrinkman.com/blog/local-inference.html</a>. <a href="https://github.com/jbrink90/local-inference-evaluation/tree/1de61a05105b74d9df0350d6b50e79a3c6767f8a/compact-v1">Benchmark revision <code>1de61a0</code></a>.</p></div>
         </div>
       </details>
 
-      <section class="next-post" aria-labelledby="part-two">
+      <section class="next-post" data-nosnippet aria-labelledby="part-two">
         <h2 id="part-two">Coming up in Part 2: Can the server fix all ten replies?</h2>
         <p>Stay tuned for Part 2, where I’ll run the same prompts through <code>compact-v1</code> in my RustingStrata fork. This time I’ll let the server try to repair the replies and measure how many pass, how many tokens the repairs use, and how long they take.</p>
         <p>Here’s the test I’m most curious about: can the server fill in an empty input for <code>model_unload</code> and still reject a call that’s missing a required argument?</p>
@@ -196,7 +196,7 @@
 
 
       <footer class="post-footer">
-        <section aria-labelledby="author-heading">
+        <section data-nosnippet aria-labelledby="author-heading">
           <h2 id="author-heading">About Jordan Brinkman</h2>
           <p>I’m a software engineer in Bloomington, Indiana, with over 20 years in IT and development. I build web apps and experiment with local AI. One question I keep coming back to is how much I can do with the hardware I already own. I built <a href="../projects/ollama-monitor.html">Ollama Monitor</a> to see which models are still in memory after a reply and how much VRAM each one uses.</p>
           <a href="https://github.com/jbrink90" rel="author">Find me on GitHub ↗</a>
