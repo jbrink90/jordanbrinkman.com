@@ -114,12 +114,29 @@ html:has(.profile-dialog[open]) { overflow: hidden; }
 .section:last-of-type {
   margin-bottom: 0;
 }
+/* Leave room for the name, glitch effect and section underlines on phones. */
+.header_left { min-width: 0; }
+.header_title { font-size: clamp(2rem, 14vw, 5rem); }
+.section_title {
+  max-width: 100%;
+  text-align: center;
+  font-size: clamp(2rem, 14vw, 8rem);
+  line-height: 1.15;
+}
+#contact .section_title { font-size: clamp(2rem, 9vw, 8rem); }
+@media (max-width: 991px) {
+  .header_msg { font-size: clamp(1.6rem, 4.5vw, 2rem); }
+}
+@media (max-width: 575px) {
+  #home { height: auto; min-height: 100svh; padding-block: 7rem 3rem; }
+}
+
 .section_title::before {
   content: "";
   position: absolute;
   bottom: -5px;
   left: 50%;
-  width: 125%;
+  width: min(125%, 88vw);
   transform: translateX(-50%);
   border-bottom: 3px dashed #00ff94;
 }
@@ -229,6 +246,7 @@ html:has(.profile-dialog[open]) { overflow: hidden; }
     opacity: 0.3;
   }
   .header_title {
+    font-size: min(5rem, 8vw);
     flex-direction: row;
   }
   .header_title-1 {
